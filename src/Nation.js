@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import countriesData from "./data.json";
+import flagSpriteImage from "./assets/flags/sprite/flags-sprite@2x.png";
+import flagSpriteMap from "./assets/flags/sprite/flags-sprite-map.json";
 
 const ROUND_TIMEOUT_MS = 5000;
 const RESULT_DELAY_MS = 1500;
@@ -31,21 +33,20 @@ const FIREWORK_SPARKS = Array.from({ length: 28 }, (_, index) => {
   };
 });
 
-const flagImages = {};
-
-try {
-  const flagContext = require.context(
-    "./assets/flags",
-    false,
-    /\.(png|jpe?g|svg|webp)$/i,
-  );
-
-  flagContext.keys().forEach((key) => {
-    flagImages[key.replace("./", "")] = flagContext(key);
-  });
-} catch (error) {
-  // Jest 환경에서는 require.context가 없을 수 있습니다.
-}
+const spriteMeta = flagSpriteMap?.meta ?? {};
+const spriteScaleX =
+  spriteMeta.cellWidth && spriteMeta.displayWidth
+    ? spriteMeta.cellWidth / spriteMeta.displayWidth
+    : 2;
+const spriteScaleY =
+  spriteMeta.cellHeight && spriteMeta.displayHeight
+    ? spriteMeta.cellHeight / spriteMeta.displayHeight
+    : 2;
+const spriteBackgroundSize = `${(spriteMeta.spriteWidth || 0) / spriteScaleX}px ${
+  (spriteMeta.spriteHeight || 0) / spriteScaleY
+}px`;
+const warnedMissingFlagIds = new Set();
+let preloadSpritePromise = null;
 
 const shuffleArray = (array) => {
   const copied = [...array];
@@ -86,23 +87,41 @@ const getChoicesForCountry = (country) => {
   return shuffleArray(choiceSet).slice(0, 3);
 };
 
-const resolveFlagSource = (country) => {
-  const flagName = country?.국기;
-  if (typeof flagName !== "string") return undefined;
-  return flagName.startsWith("http") ? flagName : flagImages[flagName];
-};
+const preloadFlagSprite = () => {
+  if (preloadSpritePromise) return preloadSpritePromise;
 
-const preloadFlag = (src) =>
-  new Promise((resolve) => {
-    if (!src) {
-      resolve();
-      return;
-    }
+  preloadSpritePromise = new Promise((resolve) => {
     const image = new Image();
     image.onload = () => resolve();
     image.onerror = () => resolve();
-    image.src = src;
+    image.src = flagSpriteImage;
   });
+
+  return preloadSpritePromise;
+};
+
+const resolveFlagStyle = (flagId) => {
+  if (typeof flagId !== "string") return null;
+
+  const sprite = flagSpriteMap?.flags?.[flagId];
+  if (!sprite) {
+    if (!warnedMissingFlagIds.has(flagId)) {
+      warnedMissingFlagIds.add(flagId);
+      // eslint-disable-next-line no-console
+      console.warn(`Missing sprite coordinates for flag id: ${flagId}`);
+    }
+    return null;
+  }
+
+  return {
+    backgroundImage: `url(${flagSpriteImage})`,
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: `-${sprite.x / spriteScaleX}px -${
+      sprite.y / spriteScaleY
+    }px`,
+    backgroundSize: spriteBackgroundSize,
+  };
+};
 
 function Nation() {
   const initialCountryRef = useRef(getRandomCountry());
@@ -114,7 +133,6 @@ function Nation() {
     getChoicesForCountry(initialCountryRef.current),
   );
   const [fadeClass, setFadeClass] = useState("fade-in");
-  const [isFlagVisible, setIsFlagVisible] = useState(true);
   const [selectedChoice, setSelectedChoice] = useState(null);
   const [roundState, setRoundState] = useState("active");
   const [resultState, setResultState] = useState(null);
@@ -136,8 +154,8 @@ function Nation() {
   const remainingIntervalRef = useRef(null);
   const roundDeadlineRef = useRef(Date.now() + ROUND_TIMEOUT_MS);
 
-  const flagName = currentCountry?.국기;
-  const flagSrc = resolveFlagSource(currentCountry);
+  const flagId = currentCountry?.국기;
+  const flagStyle = resolveFlagStyle(flagId);
 
   /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
@@ -176,10 +194,6 @@ function Nation() {
       remainingIntervalRef.current = null;
     };
   }, [roundState]);
-
-  useEffect(() => {
-    setIsFlagVisible(true);
-  }, [flagName]);
 
   const clearRoundTimeout = () => {
     clearTimeout(timeoutRef.current);
@@ -244,12 +258,11 @@ function Nation() {
     setFadeClass("fade-out");
 
     const nextCountry = getRandomCountry(currentCountryRef.current?.국가);
-    const nextFlagSrc = resolveFlagSource(nextCountry);
 
     await new Promise((resolve) => {
       setTimeout(resolve, FADE_DURATION_MS);
     });
-    await preloadFlag(nextFlagSrc);
+    await preloadFlagSprite();
 
     if (unmountedRef.current) {
       transitionLockedRef.current = false;
@@ -384,14 +397,13 @@ function Nation() {
     <div className="wrapper">
       <div className={`item ${fadeClass}`}>
         <div className="flag-frame">
-          {flagSrc && isFlagVisible && (
-            <img
-              key={flagName}
-              className="flag-image"
-              src={flagSrc}
-              alt={`${currentCountry.국가} 국기`}
-              draggable={false}
-              onError={() => setIsFlagVisible(false)}
+          {flagStyle && (
+            <div
+              key={flagId}
+              className="flag-sprite"
+              role="img"
+              aria-label={`${currentCountry.국가} 국기`}
+              style={flagStyle}
             />
           )}
         </div>

@@ -10,9 +10,13 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-scripts": "5.0.1",
+    "sharp": "^0.34.5",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "generate:flags": "node scripts/generate-flag-sprite.js",
+    "prestart": "npm run generate:flags",
+    "prebuild": "npm run generate:flags",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

@@ -1,0 +1,1379 @@
+{
+  "meta": {
+    "cellWidth": 440,
+    "cellHeight": 280,
+    "displayWidth": 220,
+    "displayHeight": 140,
+    "columns": 15,
+    "rows": 13,
+    "spriteWidth": 6600,
+    "spriteHeight": 3640
+  },
+  "flags": {
+    "flag-of-albania": {
+      "x": 0,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Albania.svg"
+    },
+    "flag-of-algeria": {
+      "x": 440,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Algeria.svg"
+    },
+    "flag-of-andorra": {
+      "x": 880,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Andorra.svg"
+    },
+    "flag-of-angola": {
+      "x": 1320,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Angola.svg"
+    },
+    "flag-of-antigua-and-barbuda": {
+      "x": 1760,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Antigua_and_Barbuda.svg"
+    },
+    "flag-of-argentina": {
+      "x": 2200,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Argentina.svg"
+    },
+    "flag-of-armenia": {
+      "x": 2640,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Armenia.svg"
+    },
+    "flag-of-australia": {
+      "x": 3080,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Australia.svg"
+    },
+    "flag-of-austria": {
+      "x": 3520,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Austria.svg"
+    },
+    "flag-of-azerbaijan": {
+      "x": 3960,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Azerbaijan.svg"
+    },
+    "flag-of-bahrain": {
+      "x": 4400,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Bahrain.svg"
+    },
+    "flag-of-bangladesh": {
+      "x": 4840,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Bangladesh.svg"
+    },
+    "flag-of-barbados": {
+      "x": 5280,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Barbados.svg"
+    },
+    "flag-of-belarus": {
+      "x": 5720,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Belarus.svg"
+    },
+    "flag-of-belgium": {
+      "x": 6160,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Belgium.svg"
+    },
+    "flag-of-belize": {
+      "x": 0,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Belize.svg"
+    },
+    "flag-of-benin": {
+      "x": 440,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Benin.svg"
+    },
+    "flag-of-bhutan": {
+      "x": 880,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Bhutan.svg"
+    },
+    "flag-of-bolivia": {
+      "x": 1320,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Bolivia.svg"
+    },
+    "flag-of-bosnia-and-herzegovina": {
+      "x": 1760,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Bosnia_and_Herzegovina.svg"
+    },
+    "flag-of-botswana": {
+      "x": 2200,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Botswana.svg"
+    },
+    "flag-of-brazil": {
+      "x": 2640,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Brazil.svg"
+    },
+    "flag-of-brunei": {
+      "x": 3080,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Brunei.svg"
+    },
+    "flag-of-bulgaria": {
+      "x": 3520,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Bulgaria.svg"
+    },
+    "flag-of-burkina-faso": {
+      "x": 3960,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Burkina_Faso.svg"
+    },
+    "flag-of-burundi": {
+      "x": 4400,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Burundi.svg"
+    },
+    "flag-of-cambodia": {
+      "x": 4840,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Cambodia.svg"
+    },
+    "flag-of-cameroon": {
+      "x": 5280,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Cameroon.svg"
+    },
+    "flag-of-canada": {
+      "x": 5720,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Canada.svg"
+    },
+    "flag-of-cape-verde": {
+      "x": 6160,
+      "y": 280,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Cape_Verde.svg"
+    },
+    "flag-of-chad": {
+      "x": 0,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Chad.svg"
+    },
+    "flag-of-chile": {
+      "x": 440,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Chile.svg"
+    },
+    "flag-of-colombia": {
+      "x": 880,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Colombia.svg"
+    },
+    "flag-of-costa-rica": {
+      "x": 1320,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Costa_Rica.svg"
+    },
+    "flag-of-cote-d-ivoire": {
+      "x": 1760,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Côte_d'Ivoire.svg"
+    },
+    "flag-of-croatia": {
+      "x": 2200,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Croatia.svg"
+    },
+    "flag-of-cuba": {
+      "x": 2640,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Cuba.svg"
+    },
+    "flag-of-cyprus": {
+      "x": 3080,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Cyprus.svg"
+    },
+    "flag-of-denmark": {
+      "x": 3520,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Denmark.svg"
+    },
+    "flag-of-djibouti": {
+      "x": 3960,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Djibouti.svg"
+    },
+    "flag-of-dominica": {
+      "x": 4400,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Dominica.svg"
+    },
+    "flag-of-east-timor": {
+      "x": 4840,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_East_Timor.svg"
+    },
+    "flag-of-ecuador": {
+      "x": 5280,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Ecuador.svg"
+    },
+    "flag-of-egypt": {
+      "x": 5720,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Egypt.svg"
+    },
+    "flag-of-el-salvador": {
+      "x": 6160,
+      "y": 560,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_El_Salvador.svg"
+    },
+    "flag-of-equatorial-guinea": {
+      "x": 0,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Equatorial_Guinea.svg"
+    },
+    "flag-of-eritrea": {
+      "x": 440,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Eritrea.svg"
+    },
+    "flag-of-estonia": {
+      "x": 880,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Estonia.svg"
+    },
+    "flag-of-eswatini": {
+      "x": 1320,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Eswatini.svg"
+    },
+    "flag-of-ethiopia": {
+      "x": 1760,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Ethiopia.svg"
+    },
+    "flag-of-fiji": {
+      "x": 2200,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Fiji.svg"
+    },
+    "flag-of-finland": {
+      "x": 2640,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Finland.svg"
+    },
+    "flag-of-france": {
+      "x": 3080,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_France.svg"
+    },
+    "flag-of-gabon": {
+      "x": 3520,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Gabon.svg"
+    },
+    "flag-of-georgia": {
+      "x": 3960,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Georgia.svg"
+    },
+    "flag-of-germany": {
+      "x": 4400,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Germany.svg"
+    },
+    "flag-of-ghana": {
+      "x": 4840,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Ghana.svg"
+    },
+    "flag-of-greece": {
+      "x": 5280,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Greece.svg"
+    },
+    "flag-of-grenada": {
+      "x": 5720,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Grenada.svg"
+    },
+    "flag-of-guatemala": {
+      "x": 6160,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Guatemala.svg"
+    },
+    "flag-of-guinea": {
+      "x": 0,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Guinea.svg"
+    },
+    "flag-of-guinea-bissau": {
+      "x": 440,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Guinea-Bissau.svg"
+    },
+    "flag-of-guyana": {
+      "x": 880,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Guyana.svg"
+    },
+    "flag-of-haiti": {
+      "x": 1320,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Haiti.svg"
+    },
+    "flag-of-honduras": {
+      "x": 1760,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Honduras.svg"
+    },
+    "flag-of-hungary": {
+      "x": 2200,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Hungary.svg"
+    },
+    "flag-of-iceland": {
+      "x": 2640,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Iceland.svg"
+    },
+    "flag-of-india": {
+      "x": 3080,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_India.svg"
+    },
+    "flag-of-indonesia": {
+      "x": 3520,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Indonesia.svg"
+    },
+    "flag-of-iran": {
+      "x": 3960,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Iran.svg"
+    },
+    "flag-of-iraq": {
+      "x": 4400,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Iraq.svg"
+    },
+    "flag-of-ireland": {
+      "x": 4840,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Ireland.svg"
+    },
+    "flag-of-israel": {
+      "x": 5280,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Israel.svg"
+    },
+    "flag-of-italy": {
+      "x": 5720,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Italy.svg"
+    },
+    "flag-of-jamaica": {
+      "x": 6160,
+      "y": 1120,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Jamaica.svg"
+    },
+    "flag-of-japan": {
+      "x": 0,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Japan.svg"
+    },
+    "flag-of-jordan": {
+      "x": 440,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Jordan.svg"
+    },
+    "flag-of-kazakhstan": {
+      "x": 880,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Kazakhstan.svg"
+    },
+    "flag-of-kenya": {
+      "x": 1320,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Kenya.svg"
+    },
+    "flag-of-kiribati": {
+      "x": 1760,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Kiribati.svg"
+    },
+    "flag-of-kuwait": {
+      "x": 2200,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Kuwait.svg"
+    },
+    "flag-of-kyrgyzstan-svg": {
+      "x": 2640,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Kyrgyzstan.svg.png"
+    },
+    "flag-of-laos": {
+      "x": 3080,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Laos.svg"
+    },
+    "flag-of-latvia": {
+      "x": 3520,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Latvia.svg"
+    },
+    "flag-of-lebanon": {
+      "x": 3960,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Lebanon.svg"
+    },
+    "flag-of-lesotho": {
+      "x": 4400,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Lesotho.svg"
+    },
+    "flag-of-liberia": {
+      "x": 4840,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Liberia.svg"
+    },
+    "flag-of-libya": {
+      "x": 5280,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Libya.svg"
+    },
+    "flag-of-liechtenstein": {
+      "x": 5720,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Liechtenstein.svg"
+    },
+    "flag-of-lithuania": {
+      "x": 6160,
+      "y": 1400,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Lithuania.svg"
+    },
+    "flag-of-luxembourg": {
+      "x": 0,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Luxembourg.svg"
+    },
+    "flag-of-madagascar": {
+      "x": 440,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Madagascar.svg"
+    },
+    "flag-of-malawi": {
+      "x": 880,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Malawi.svg"
+    },
+    "flag-of-malaysia": {
+      "x": 1320,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Malaysia.svg"
+    },
+    "flag-of-maldives": {
+      "x": 1760,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Maldives.svg"
+    },
+    "flag-of-mali": {
+      "x": 2200,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Mali.svg"
+    },
+    "flag-of-malta": {
+      "x": 2640,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Malta.svg"
+    },
+    "flag-of-mauritania": {
+      "x": 3080,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Mauritania.svg"
+    },
+    "flag-of-mauritius": {
+      "x": 3520,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Mauritius.svg"
+    },
+    "flag-of-mexico": {
+      "x": 3960,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Mexico.svg"
+    },
+    "flag-of-moldova": {
+      "x": 4400,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Moldova.svg"
+    },
+    "flag-of-monaco": {
+      "x": 4840,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Monaco.svg"
+    },
+    "flag-of-mongolia": {
+      "x": 5280,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Mongolia.svg"
+    },
+    "flag-of-montenegro": {
+      "x": 5720,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Montenegro.svg"
+    },
+    "flag-of-morocco": {
+      "x": 6160,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Morocco.svg"
+    },
+    "flag-of-mozambique": {
+      "x": 0,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Mozambique.svg"
+    },
+    "flag-of-myanmar": {
+      "x": 440,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Myanmar.svg"
+    },
+    "flag-of-namibia": {
+      "x": 880,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Namibia.svg"
+    },
+    "flag-of-nauru": {
+      "x": 1320,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Nauru.svg"
+    },
+    "flag-of-nepal": {
+      "x": 1760,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Nepal.svg"
+    },
+    "flag-of-new-zealand": {
+      "x": 2200,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_New_Zealand.svg"
+    },
+    "flag-of-nicaragua": {
+      "x": 2640,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Nicaragua.svg"
+    },
+    "flag-of-niger": {
+      "x": 3080,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Niger.svg"
+    },
+    "flag-of-nigeria": {
+      "x": 3520,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Nigeria.svg"
+    },
+    "flag-of-north-korea": {
+      "x": 3960,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_North_Korea.svg"
+    },
+    "flag-of-north-macedonia": {
+      "x": 4400,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_North_Macedonia.svg"
+    },
+    "flag-of-norway": {
+      "x": 4840,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Norway.svg"
+    },
+    "flag-of-oman": {
+      "x": 5280,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Oman.svg"
+    },
+    "flag-of-pakistan": {
+      "x": 5720,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Pakistan.svg"
+    },
+    "flag-of-palau": {
+      "x": 6160,
+      "y": 1960,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Palau.svg"
+    },
+    "flag-of-palestine": {
+      "x": 0,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Palestine.svg"
+    },
+    "flag-of-panama": {
+      "x": 440,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Panama.svg"
+    },
+    "flag-of-papua-new-guinea": {
+      "x": 880,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Papua_New_Guinea.svg"
+    },
+    "flag-of-paraguay": {
+      "x": 1320,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Paraguay.svg"
+    },
+    "flag-of-peru": {
+      "x": 1760,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Peru.svg"
+    },
+    "flag-of-poland": {
+      "x": 2200,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Poland.svg"
+    },
+    "flag-of-portugal": {
+      "x": 2640,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Portugal.svg"
+    },
+    "flag-of-qatar": {
+      "x": 3080,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Qatar.svg"
+    },
+    "flag-of-romania": {
+      "x": 3520,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Romania.svg"
+    },
+    "flag-of-russia": {
+      "x": 3960,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Russia.svg"
+    },
+    "flag-of-rwanda": {
+      "x": 4400,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Rwanda.svg"
+    },
+    "flag-of-saint-kitts-and-nevis": {
+      "x": 4840,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Saint_Kitts_and_Nevis.svg"
+    },
+    "flag-of-saint-lucia": {
+      "x": 5280,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Saint_Lucia.svg"
+    },
+    "flag-of-saint-vincent-and-the-grenadines": {
+      "x": 5720,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Saint_Vincent_and_the_Grenadines.svg"
+    },
+    "flag-of-samoa": {
+      "x": 6160,
+      "y": 2240,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Samoa.svg"
+    },
+    "flag-of-san-marino": {
+      "x": 0,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_San_Marino.svg"
+    },
+    "flag-of-sao-tome-and-principe": {
+      "x": 440,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_São_Tomé_and_Príncipe.svg"
+    },
+    "flag-of-saudi-arabia": {
+      "x": 880,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Saudi_Arabia.svg"
+    },
+    "flag-of-senegal": {
+      "x": 1320,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Senegal.svg"
+    },
+    "flag-of-serbia": {
+      "x": 1760,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Serbia.svg"
+    },
+    "flag-of-seychelles": {
+      "x": 2200,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Seychelles.svg"
+    },
+    "flag-of-sierra-leone": {
+      "x": 2640,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Sierra_Leone.svg"
+    },
+    "flag-of-singapore": {
+      "x": 3080,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Singapore.svg"
+    },
+    "flag-of-slovakia": {
+      "x": 3520,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Slovakia.svg"
+    },
+    "flag-of-slovenia": {
+      "x": 3960,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Slovenia.svg"
+    },
+    "flag-of-somalia": {
+      "x": 4400,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Somalia.svg"
+    },
+    "flag-of-south-africa": {
+      "x": 4840,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_South_Africa.svg"
+    },
+    "flag-of-south-korea": {
+      "x": 5280,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_South_Korea.svg"
+    },
+    "flag-of-south-sudan": {
+      "x": 5720,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_South_Sudan.svg"
+    },
+    "flag-of-spain": {
+      "x": 6160,
+      "y": 2520,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Spain.svg"
+    },
+    "flag-of-sri-lanka": {
+      "x": 0,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Sri_Lanka.svg"
+    },
+    "flag-of-sudan": {
+      "x": 440,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Sudan.svg"
+    },
+    "flag-of-suriname": {
+      "x": 880,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Suriname.svg"
+    },
+    "flag-of-sweden": {
+      "x": 1320,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Sweden.svg"
+    },
+    "flag-of-switzerland": {
+      "x": 1760,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Switzerland.svg"
+    },
+    "flag-of-syria": {
+      "x": 2200,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Syria.svg"
+    },
+    "flag-of-tajikistan": {
+      "x": 2640,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Tajikistan.svg"
+    },
+    "flag-of-tanzania": {
+      "x": 3080,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Tanzania.svg"
+    },
+    "flag-of-thailand": {
+      "x": 3520,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Thailand.svg"
+    },
+    "flag-of-the-bahamas": {
+      "x": 3960,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Bahamas.svg"
+    },
+    "flag-of-the-central-african-republic": {
+      "x": 4400,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Central_African_Republic.svg"
+    },
+    "flag-of-the-comoros": {
+      "x": 4840,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Comoros.svg"
+    },
+    "flag-of-the-czech-republic": {
+      "x": 5280,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Czech_Republic.svg"
+    },
+    "flag-of-the-democratic-republic-of-the-congo": {
+      "x": 5720,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Democratic_Republic_of_the_Congo.svg"
+    },
+    "flag-of-the-dominican-republic": {
+      "x": 6160,
+      "y": 2800,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Dominican_Republic.svg"
+    },
+    "flag-of-the-federated-states-of-micronesia": {
+      "x": 0,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Federated_States_of_Micronesia.svg"
+    },
+    "flag-of-the-gambia": {
+      "x": 440,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_The_Gambia.svg"
+    },
+    "flag-of-the-marshall-islands": {
+      "x": 880,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Marshall_Islands.svg"
+    },
+    "flag-of-the-netherlands": {
+      "x": 1320,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Netherlands.svg"
+    },
+    "flag-of-the-people-s-republic-of-china": {
+      "x": 1760,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_People's_Republic_of_China.svg"
+    },
+    "flag-of-the-philippines": {
+      "x": 2200,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Philippines.svg"
+    },
+    "flag-of-the-republic-of-the-congo": {
+      "x": 2640,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Republic_of_the_Congo.svg"
+    },
+    "flag-of-the-solomon-islands": {
+      "x": 3080,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Solomon_Islands.svg"
+    },
+    "flag-of-the-taliban": {
+      "x": 3520,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_Taliban.svg"
+    },
+    "flag-of-the-united-arab-emirates": {
+      "x": 3960,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_United_Arab_Emirates.svg"
+    },
+    "flag-of-the-united-kingdom": {
+      "x": 4400,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_United_Kingdom.svg"
+    },
+    "flag-of-the-united-states": {
+      "x": 4840,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_the_United_States.svg"
+    },
+    "flag-of-togo": {
+      "x": 5280,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Togo.svg"
+    },
+    "flag-of-tonga": {
+      "x": 5720,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Tonga.svg"
+    },
+    "flag-of-trinidad-and-tobago": {
+      "x": 6160,
+      "y": 3080,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Trinidad_and_Tobago.svg"
+    },
+    "flag-of-tunisia": {
+      "x": 0,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Tunisia.svg"
+    },
+    "flag-of-turkey": {
+      "x": 440,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Turkey.svg"
+    },
+    "flag-of-turkmenistan": {
+      "x": 880,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Turkmenistan.svg"
+    },
+    "flag-of-tuvalu": {
+      "x": 1320,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Tuvalu.svg"
+    },
+    "flag-of-uganda": {
+      "x": 1760,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Uganda.svg"
+    },
+    "flag-of-ukraine": {
+      "x": 2200,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Ukraine.svg"
+    },
+    "flag-of-uruguay": {
+      "x": 2640,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Uruguay.svg"
+    },
+    "flag-of-uzbekistan": {
+      "x": 3080,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Uzbekistan.svg"
+    },
+    "flag-of-vanuatu": {
+      "x": 3520,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Vanuatu.svg"
+    },
+    "flag-of-vatican-city": {
+      "x": 3960,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Vatican_City.svg"
+    },
+    "flag-of-venezuela": {
+      "x": 4400,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Venezuela.svg"
+    },
+    "flag-of-vietnam": {
+      "x": 4840,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Vietnam.svg"
+    },
+    "flag-of-yemen": {
+      "x": 5280,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Yemen.svg"
+    },
+    "flag-of-zambia": {
+      "x": 5720,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Zambia.svg"
+    },
+    "flag-of-zimbabwe": {
+      "x": 6160,
+      "y": 3360,
+      "width": 440,
+      "height": 280,
+      "sourceFile": "Flag_of_Zimbabwe.svg"
+    }
+  }
+}
