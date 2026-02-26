@@ -76,6 +76,12 @@
   color: #6b4b00;
 }
 
+.streak-badge.is-best {
+  background: #eef8f0;
+  border-color: #b9dfc1;
+  color: #1f6a2f;
+}
+
 .streak-milestone {
   color: #9b5f00;
   font-size: 0.82rem;
@@ -156,7 +162,7 @@
 
 .flag-frame {
   width: 220px;
-  height: 140px;
+  aspect-ratio: 11 / 7;
   margin: 0 auto 1rem;
   display: flex;
   align-items: center;
@@ -284,7 +290,6 @@
 
   .flag-frame {
     width: 180px;
-    height: 112px;
     margin-bottom: 0.75rem;
   }
 

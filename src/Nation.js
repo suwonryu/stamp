@@ -8,6 +8,7 @@ const RESULT_DELAY_MS = 1500;
 const FADE_DURATION_MS = 500;
 const STREAK_MILESTONE = 10;
 const MILESTONE_EFFECT_MS = 2200;
+const BEST_STREAK_STORAGE_KEY = "nationQuizBestStreak";
 const FIREWORK_COLORS = [
   "#ff6b6b",
   "#ffd166",
@@ -34,6 +35,8 @@ const FIREWORK_SPARKS = Array.from({ length: 28 }, (_, index) => {
 });
 
 const spriteMeta = flagSpriteMap?.meta ?? {};
+const spriteColumns = Number(spriteMeta.columns) || 0;
+const spriteRows = Number(spriteMeta.rows) || 0;
 const spriteScaleX =
   spriteMeta.cellWidth && spriteMeta.displayWidth
     ? spriteMeta.cellWidth / spriteMeta.displayWidth
@@ -47,6 +50,21 @@ const spriteBackgroundSize = `${(spriteMeta.spriteWidth || 0) / spriteScaleX}px 
 }px`;
 const warnedMissingFlagIds = new Set();
 let preloadSpritePromise = null;
+
+const getSpritePositionPercent = (index, totalCells) => {
+  if (!Number.isFinite(index) || totalCells <= 1) return 0;
+  return (index / (totalCells - 1)) * 100;
+};
+
+const getStoredBestStreak = () => {
+  try {
+    const stored = window.localStorage.getItem(BEST_STREAK_STORAGE_KEY);
+    const parsed = Number.parseInt(stored ?? "", 10);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+  } catch (error) {
+    return 0;
+  }
+};
 
 const shuffleArray = (array) => {
   const copied = [...array];
@@ -113,6 +131,26 @@ const resolveFlagStyle = (flagId) => {
     return null;
   }
 
+  if (
+    spriteColumns > 0 &&
+    spriteRows > 0 &&
+    spriteMeta.cellWidth &&
+    spriteMeta.cellHeight
+  ) {
+    const spriteColumn = sprite.x / spriteMeta.cellWidth;
+    const spriteRow = sprite.y / spriteMeta.cellHeight;
+
+    return {
+      backgroundImage: `url(${flagSpriteImage})`,
+      backgroundRepeat: "no-repeat",
+      backgroundPosition: `${getSpritePositionPercent(
+        spriteColumn,
+        spriteColumns,
+      )}% ${getSpritePositionPercent(spriteRow, spriteRows)}%`,
+      backgroundSize: `${spriteColumns * 100}% ${spriteRows * 100}%`,
+    };
+  }
+
   return {
     backgroundImage: `url(${flagSpriteImage})`,
     backgroundRepeat: "no-repeat",
@@ -139,6 +177,7 @@ function Nation() {
   const [revealedAnswer, setRevealedAnswer] = useState(false);
   const [remainingMs, setRemainingMs] = useState(ROUND_TIMEOUT_MS);
   const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(() => getStoredBestStreak());
   const [milestoneStreak, setMilestoneStreak] = useState(null);
 
   const currentCountryRef = useRef(currentCountry);
@@ -169,6 +208,17 @@ function Nation() {
   useEffect(() => {
     roundStateRef.current = roundState;
   }, [roundState]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        BEST_STREAK_STORAGE_KEY,
+        String(bestStreak),
+      );
+    } catch (error) {
+      // noop
+    }
+  }, [bestStreak]);
 
   useEffect(() => {
     const updateRemainingTime = () => {
@@ -321,6 +371,9 @@ function Nation() {
       const nextStreak = streakRef.current + 1;
       streakRef.current = nextStreak;
       setStreak(nextStreak);
+      setBestStreak((prevBest) =>
+        nextStreak > prevBest ? nextStreak : prevBest,
+      );
       if (nextStreak % STREAK_MILESTONE === 0) {
         triggerMilestoneEffect(nextStreak);
       }
@@ -460,6 +513,7 @@ function Nation() {
         >
           연속 정답 {streak}
         </span>
+        <span className="streak-badge is-best">최고 기록 {bestStreak}</span>
         {milestoneStreak && (
           <span className="streak-milestone">{milestoneStreak} 연속 달성!</span>
         )}

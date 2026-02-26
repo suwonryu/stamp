@@ -10,6 +10,7 @@ const capitalByCountry = new Map(
 describe("Nation quiz flow", () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    window.localStorage.clear();
   });
 
   afterEach(() => {
@@ -17,6 +18,7 @@ describe("Nation quiz flow", () => {
       jest.runOnlyPendingTimers();
     });
     jest.useRealTimers();
+    window.localStorage.clear();
   });
 
   test("renders country heading and 3 choices", () => {
@@ -89,6 +91,26 @@ describe("Nation quiz flow", () => {
     const correctButton = screen.getByRole("button", { name: correctCapital });
     expect(correctButton).toHaveClass("is-correct");
     expect(within(correctButton).getByText("✔")).toBeInTheDocument();
+  });
+
+  test("loads best streak from localStorage", () => {
+    window.localStorage.setItem("nationQuizBestStreak", "7");
+    render(<App />);
+
+    expect(screen.getByText("최고 기록 7")).toBeInTheDocument();
+  });
+
+  test("updates and persists best streak after correct answer", () => {
+    render(<App />);
+
+    const countryName = screen.getByRole("heading", { level: 1 }).textContent;
+    const correctCapital = capitalByCountry.get(countryName);
+    const correctButton = screen.getByRole("button", { name: correctCapital });
+
+    fireEvent.click(correctButton);
+
+    expect(screen.getByText("최고 기록 1")).toBeInTheDocument();
+    expect(window.localStorage.getItem("nationQuizBestStreak")).toBe("1");
   });
 
   test("keeps rendering when a flag id is missing in sprite map", () => {
