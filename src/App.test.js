@@ -7,6 +7,11 @@ const capitalByCountry = new Map(
   countriesData.map((country) => [country.국가, country.수도])
 );
 
+const getChoiceButtons = () =>
+  within(screen.getByRole("group", { name: "수도 보기" })).getAllByRole(
+    "button",
+  );
+
 describe("Nation quiz flow", () => {
   beforeEach(() => {
     jest.useFakeTimers();
@@ -25,7 +30,7 @@ describe("Nation quiz flow", () => {
     render(<App />);
 
     const countryHeading = screen.getByRole("heading", { level: 1 });
-    const choiceButtons = screen.getAllByRole("button");
+    const choiceButtons = getChoiceButtons();
 
     expect(countryHeading).toBeInTheDocument();
     expect(countryHeading).not.toHaveTextContent(/^$/);
@@ -47,13 +52,15 @@ describe("Nation quiz flow", () => {
     const countryName = screen.getByRole("heading", { level: 1 }).textContent;
     const correctCapital = capitalByCountry.get(countryName);
 
-    const correctButton = screen.getByRole("button", { name: correctCapital });
+    const correctButton = within(
+      screen.getByRole("group", { name: "수도 보기" }),
+    ).getByRole("button", { name: correctCapital });
     fireEvent.click(correctButton);
 
     expect(correctButton).toHaveClass("is-correct");
     expect(within(correctButton).getByText("✔")).toBeInTheDocument();
 
-    screen.getAllByRole("button").forEach((button) => {
+    getChoiceButtons().forEach((button) => {
       expect(button).toBeDisabled();
     });
   });
@@ -64,16 +71,18 @@ describe("Nation quiz flow", () => {
     const countryName = screen.getByRole("heading", { level: 1 }).textContent;
     const correctCapital = capitalByCountry.get(countryName);
 
-    const wrongButton = screen
-      .getAllByRole("button")
-      .find((button) => button.textContent !== correctCapital);
+    const wrongButton = getChoiceButtons().find(
+      (button) => button.textContent !== correctCapital,
+    );
 
     fireEvent.click(wrongButton);
 
     expect(wrongButton).toHaveClass("is-wrong");
     expect(within(wrongButton).getByText("✖")).toBeInTheDocument();
 
-    const correctButton = screen.getByRole("button", { name: correctCapital });
+    const correctButton = within(
+      screen.getByRole("group", { name: "수도 보기" }),
+    ).getByRole("button", { name: correctCapital });
     expect(correctButton).toHaveClass("is-correct");
     expect(within(correctButton).getByText("✔")).toBeInTheDocument();
   });
@@ -88,9 +97,48 @@ describe("Nation quiz flow", () => {
       jest.advanceTimersByTime(5000);
     });
 
-    const correctButton = screen.getByRole("button", { name: correctCapital });
+    const correctButton = within(
+      screen.getByRole("group", { name: "수도 보기" }),
+    ).getByRole("button", { name: correctCapital });
     expect(correctButton).toHaveClass("is-correct");
     expect(within(correctButton).getByText("✔")).toBeInTheDocument();
+  });
+
+  test("switches to subjective mode and accepts a correct typed answer", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "주관식 모드" }));
+
+    const countryName = screen.getByRole("heading", { level: 1 }).textContent;
+    const correctCapital = capitalByCountry.get(countryName);
+    const answerInput = screen.getByRole("textbox", { name: "수도 입력" });
+
+    expect(answerInput).toHaveFocus();
+
+    fireEvent.change(answerInput, {
+      target: { value: ` ${correctCapital} ` },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "답안 제출" }));
+
+    expect(answerInput).toHaveClass("is-correct");
+    expect(screen.getByText("정답입니다!")).toBeInTheDocument();
+  });
+
+  test("reveals the correct capital after a timeout in subjective mode", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "주관식 모드" }));
+
+    const countryName = screen.getByRole("heading", { level: 1 }).textContent;
+    const correctCapital = capitalByCountry.get(countryName);
+
+    act(() => {
+      jest.advanceTimersByTime(5000);
+    });
+
+    expect(
+      screen.getByText(`시간 종료! 정답은 ${correctCapital}`),
+    ).toBeInTheDocument();
   });
 
   test("loads best streak from localStorage", () => {
@@ -105,7 +153,9 @@ describe("Nation quiz flow", () => {
 
     const countryName = screen.getByRole("heading", { level: 1 }).textContent;
     const correctCapital = capitalByCountry.get(countryName);
-    const correctButton = screen.getByRole("button", { name: correctCapital });
+    const correctButton = within(
+      screen.getByRole("group", { name: "수도 보기" }),
+    ).getByRole("button", { name: correctCapital });
 
     fireEvent.click(correctButton);
 
@@ -133,7 +183,7 @@ describe("Nation quiz flow", () => {
       expect(
         screen.queryByRole("img", { name: `${injectedCountry.국가} 국기` }),
       ).not.toBeInTheDocument();
-      expect(screen.getAllByRole("button")).toHaveLength(3);
+      expect(getChoiceButtons()).toHaveLength(3);
       expect(warnSpy).toHaveBeenCalledWith(
         expect.stringContaining(injectedCountry.국기),
       );
