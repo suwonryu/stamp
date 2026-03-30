@@ -107,7 +107,7 @@ describe("Nation quiz flow", () => {
   test("switches to subjective mode and accepts a correct typed answer", () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole("button", { name: "주관식 모드" }));
+    fireEvent.click(screen.getByRole("button", { name: "주관식으로 전환" }));
 
     const countryName = screen.getByRole("heading", { level: 1 }).textContent;
     const correctCapital = capitalByCountry.get(countryName);
@@ -127,7 +127,7 @@ describe("Nation quiz flow", () => {
   test("reveals the correct capital after a timeout in subjective mode", () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole("button", { name: "주관식 모드" }));
+    fireEvent.click(screen.getByRole("button", { name: "주관식으로 전환" }));
 
     const countryName = screen.getByRole("heading", { level: 1 }).textContent;
     const correctCapital = capitalByCountry.get(countryName);

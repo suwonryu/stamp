@@ -176,13 +176,12 @@
 }
 
 .mode-switch {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  display: flex;
   margin-bottom: 1rem;
 }
 
 .mode-button {
+  width: 100%;
   border: 1px solid #d8e0fb;
   background: #f8faff;
   color: #23304f;
@@ -248,6 +247,7 @@
 .mode-copy {
   display: grid;
   gap: 0.15rem;
+  flex: 1;
 }
 
 .mode-label {
@@ -258,6 +258,13 @@
 .mode-description {
   font-size: 0.75rem;
   color: #6a7694;
+}
+
+.mode-toggle-hint {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #3558c8;
+  white-space: nowrap;
 }
 
 .flag-frame {
@@ -275,6 +282,10 @@
   background-repeat: no-repeat;
   border-radius: 8px;
   box-shadow: 0 4px 12px var(--shadow);
+}
+
+.quiz-panel.is-hidden {
+  display: none;
 }
 
 .choices {
@@ -530,7 +541,6 @@
   }
 
   .mode-switch {
-    gap: 0.55rem;
     margin-bottom: 0.85rem;
   }
 
@@ -549,6 +559,10 @@
   }
 
   .mode-description {
+    font-size: 0.72rem;
+  }
+
+  .mode-toggle-hint {
     font-size: 0.72rem;
   }
 

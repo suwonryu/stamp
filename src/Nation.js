@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import countriesData from "./data.json";
 import flagSpriteImage from "./assets/flags/sprite/flags-sprite@2x.png";
 import flagSpriteMap from "./assets/flags/sprite/flags-sprite-map.json";
@@ -195,20 +196,20 @@ const SubjectiveIcon = () => (
   </svg>
 );
 
-const QUESTION_MODE_OPTIONS = [
-  {
-    id: QUESTION_MODES.MULTIPLE,
+const QUESTION_MODE_OPTIONS = {
+  [QUESTION_MODES.MULTIPLE]: {
     label: "객관식",
     description: "보기 선택",
+    toggleDescription: "주관식으로 전환",
     Icon: MultipleChoiceIcon,
   },
-  {
-    id: QUESTION_MODES.SUBJECTIVE,
+  [QUESTION_MODES.SUBJECTIVE]: {
     label: "주관식",
     description: "직접 입력",
+    toggleDescription: "객관식으로 전환",
     Icon: SubjectiveIcon,
   },
-];
+};
 
 function Nation() {
   const initialCountryRef = useRef(getRandomCountry());
@@ -341,7 +342,7 @@ function Nation() {
 
     if (unmountedRef.current) return undefined;
 
-    answerInputRef.current?.focus();
+    focusAnswerInput();
 
     return undefined;
   }, [isSubjectiveMode, roundState, currentCountry]);
@@ -366,12 +367,26 @@ function Nation() {
     milestoneTimeoutRef.current = null;
   };
 
-  const blurActiveChoiceButton = () => {
+  const focusAnswerInput = () => {
+    const answerInput = answerInputRef.current;
+    if (!(answerInput instanceof HTMLInputElement)) return false;
+
+    answerInput.focus({ preventScroll: true });
+    const inputLength = answerInput.value.length;
+    answerInput.setSelectionRange(inputLength, inputLength);
+
+    return document.activeElement === answerInput;
+  };
+
+  const blurActiveElement = ({ includeAnswerInput = true } = {}) => {
     const activeElement = document.activeElement;
+    const shouldBlurAnswerInput =
+      includeAnswerInput && activeElement?.classList.contains("answer-input");
+
     if (
       activeElement instanceof HTMLElement &&
       (activeElement.classList.contains("choice-button") ||
-        activeElement.classList.contains("answer-input") ||
+        shouldBlurAnswerInput ||
         activeElement.classList.contains("mode-button"))
     ) {
       activeElement.blur();
@@ -396,7 +411,7 @@ function Nation() {
     timeoutRef.current = setTimeout(() => {
       if (unmountedRef.current || roundStateRef.current !== "active") return;
 
-      blurActiveChoiceButton();
+      blurActiveElement({ includeAnswerInput: !isSubjectiveMode });
       setRoundState("timeout");
       setResultState("timeout");
       setRevealedAnswer(true);
@@ -418,7 +433,7 @@ function Nation() {
     clearRoundTimeout();
     clearNextRoundTimeout();
     clearActivateRoundTimeout();
-    blurActiveChoiceButton();
+    blurActiveElement({ includeAnswerInput: !isSubjectiveMode });
 
     setFadeClass("fade-out");
 
@@ -523,12 +538,21 @@ function Nation() {
 
   const handleSubjectiveSubmit = (event) => {
     event.preventDefault();
-    answerInputRef.current?.blur();
     submitAnswer(subjectiveAnswer);
   };
 
-  const handleModeChange = (nextMode) => {
+  const handleModeChange = (nextMode, options = {}) => {
     if (roundStateRef.current !== "active" || nextMode === questionMode) return;
+
+    if (nextMode === QUESTION_MODES.SUBJECTIVE) {
+      flushSync(() => {
+        setQuestionMode(nextMode);
+      });
+      if (options.immediateFocus) {
+        focusAnswerInput();
+      }
+      return;
+    }
 
     if (nextMode !== QUESTION_MODES.SUBJECTIVE) {
       setIsTextInputFocused(false);
@@ -537,6 +561,13 @@ function Nation() {
     }
 
     setQuestionMode(nextMode);
+  };
+
+  const handleModeTogglePointerDown = (event) => {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
+    event.preventDefault();
+    handleModeChange(nextMode, { immediateFocus: true });
   };
 
   const getChoiceClassName = (choice) => {
@@ -614,6 +645,12 @@ function Nation() {
         : resultState === "timeout"
           ? `시간 종료! 정답은 ${currentCountry?.수도}`
           : null;
+  const currentModeMeta = QUESTION_MODE_OPTIONS[questionMode];
+  const nextMode =
+    questionMode === QUESTION_MODES.MULTIPLE
+      ? QUESTION_MODES.SUBJECTIVE
+      : QUESTION_MODES.MULTIPLE;
+  const CurrentModeIcon = currentModeMeta.Icon;
 
   return (
     <div
@@ -621,26 +658,28 @@ function Nation() {
       style={{ "--keyboard-offset": `${keyboardOffset}px` }}
     >
       <div className={`item ${fadeClass}`}>
-        <div className="mode-switch" role="group" aria-label="문제 모드">
-          {QUESTION_MODE_OPTIONS.map(({ id, label, description, Icon }) => (
-            <button
-              key={id}
-              type="button"
-              className={`mode-button ${questionMode === id ? "is-active" : ""}`}
-              onClick={() => handleModeChange(id)}
-              aria-pressed={questionMode === id}
-              aria-label={`${label} 모드`}
-              disabled={roundState !== "active"}
-            >
-              <span className="mode-icon">
-                <Icon />
+        <div className="mode-switch">
+          <button
+            type="button"
+            className="mode-button is-active"
+            onPointerDown={handleModeTogglePointerDown}
+            onClick={() => handleModeChange(nextMode)}
+            aria-label={currentModeMeta.toggleDescription}
+            disabled={roundState !== "active"}
+          >
+            <span className="mode-icon">
+              <CurrentModeIcon />
+            </span>
+            <span className="mode-copy">
+              <span className="mode-label">{currentModeMeta.label}</span>
+              <span className="mode-description">
+                {currentModeMeta.description}
               </span>
-              <span className="mode-copy">
-                <span className="mode-label">{label}</span>
-                <span className="mode-description">{description}</span>
-              </span>
-            </button>
-          ))}
+            </span>
+            <span className="mode-toggle-hint">
+              {currentModeMeta.toggleDescription}
+            </span>
+          </button>
         </div>
         <div className="flag-frame">
           {flagStyle && (
@@ -655,63 +694,10 @@ function Nation() {
         </div>
         <h1>{currentCountry.국가}</h1>
 
-        {isSubjectiveMode ? (
-          <>
-            <form className="subjective-form" onSubmit={handleSubjectiveSubmit}>
-              <label className="sr-only" htmlFor="capital-answer">
-                수도 입력
-              </label>
-              <div className="subjective-input-row">
-                <input
-                  id="capital-answer"
-                  ref={answerInputRef}
-                  type="text"
-                  className={subjectiveInputClassName}
-                  value={subjectiveAnswer}
-                  onChange={(event) => setSubjectiveAnswer(event.target.value)}
-                  onFocus={() => setIsTextInputFocused(true)}
-                  onBlur={() => setIsTextInputFocused(false)}
-                  placeholder="수도를 직접 입력해 보세요"
-                  autoCorrect="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  autoComplete="off"
-                  disabled={roundState !== "active"}
-                  aria-describedby="capital-answer-helper"
-                />
-                <button
-                  type="submit"
-                  className="submit-button"
-                  disabled={roundState !== "active" || !hasSubjectiveAnswer}
-                  aria-label="답안 제출"
-                >
-                  확인
-                </button>
-              </div>
-              <p id="capital-answer-helper" className="subjective-helper">
-                국가 이름을 보고 수도를 직접 입력해 보세요.
-              </p>
-            </form>
-            {subjectiveFeedbackText && (
-              <div
-                className={`subjective-feedback is-${resultState}`}
-                role="status"
-                aria-live="polite"
-              >
-                <strong>
-                  {resultState === "correct"
-                    ? "정답입니다!"
-                    : resultState === "wrong"
-                      ? "아쉽지만 오답입니다."
-                      : "시간이 종료됐습니다."}
-                </strong>
-                {resultState !== "correct" && (
-                  <span>{subjectiveFeedbackText}</span>
-                )}
-              </div>
-            )}
-          </>
-        ) : (
+        <div
+          className={`quiz-panel ${isSubjectiveMode ? "is-hidden" : ""}`}
+          aria-hidden={isSubjectiveMode}
+        >
           <div
             className="choices"
             role="group"
@@ -728,7 +714,7 @@ function Nation() {
                 type="button"
                 className={getChoiceClassName(choice)}
                 onClick={(event) => handleSelect(choice, event)}
-                disabled={roundState !== "active"}
+                disabled={isSubjectiveMode || roundState !== "active"}
               >
                 <span className="choice-label">{choice}</span>
                 {getChoiceIcon(choice) && (
@@ -739,7 +725,70 @@ function Nation() {
               </button>
             ))}
           </div>
-        )}
+        </div>
+        <div
+          className={`quiz-panel ${isSubjectiveMode ? "" : "is-hidden"}`}
+          aria-hidden={!isSubjectiveMode}
+        >
+          <form className="subjective-form" onSubmit={handleSubjectiveSubmit}>
+            <label className="sr-only" htmlFor="capital-answer">
+              수도 입력
+            </label>
+            <div className="subjective-input-row">
+              <input
+                id="capital-answer"
+                ref={answerInputRef}
+                type="text"
+                className={subjectiveInputClassName}
+                value={subjectiveAnswer}
+                onChange={(event) => setSubjectiveAnswer(event.target.value)}
+                onFocus={() => setIsTextInputFocused(true)}
+                onBlur={() => setIsTextInputFocused(false)}
+                placeholder="수도를 직접 입력해 보세요"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                autoComplete="off"
+                autoFocus={isSubjectiveMode && roundState === "active"}
+                disabled={!isSubjectiveMode || roundState !== "active"}
+                aria-describedby="capital-answer-helper"
+              />
+              <button
+                type="submit"
+                className="submit-button"
+                disabled={
+                  !isSubjectiveMode ||
+                  roundState !== "active" ||
+                  !hasSubjectiveAnswer
+                }
+                aria-label="답안 제출"
+              >
+                확인
+              </button>
+            </div>
+            <p id="capital-answer-helper" className="subjective-helper">
+              국가 이름을 보고 수도를 직접 입력해 보세요.
+            </p>
+          </form>
+          {subjectiveFeedbackText && (
+            <div
+              className={`subjective-feedback is-${resultState}`}
+              role="status"
+              aria-live="polite"
+            >
+              <strong>
+                {resultState === "correct"
+                  ? "정답입니다!"
+                  : resultState === "wrong"
+                    ? "아쉽지만 오답입니다."
+                    : "시간이 종료됐습니다."}
+              </strong>
+              {resultState !== "correct" && (
+                <span>{subjectiveFeedbackText}</span>
+              )}
+            </div>
+          )}
+        </div>
       </div>
       {milestoneStreak && (
         <div className="fireworks-screen" aria-hidden="true">
